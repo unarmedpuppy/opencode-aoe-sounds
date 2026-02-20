@@ -1,0 +1,13 @@
+{
+  "name": "opencode-aoe-sounds",
+  "version": "1.0.0",
+  "description": "Age of Empires 2 villager sound effects for OpenCode",
+  "type": "module",
+  "main": "index.ts",
+  "files": ["index.ts", "sounds/*.wav"],
+  "keywords": ["opencode", "opencode-plugin", "aoe2", "sounds"],
+  "license": "MIT",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*"
+  }
+}
