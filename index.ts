@@ -45,19 +45,18 @@ export const AoeSounds: Plugin = async () => {
     console.warn("[opencode-aoe-sounds] No sound files found in", dir)
   }
 
-  const playedForSession = new Set<string>()
+  let idle = true
 
   return {
     event: async ({ event }) => {
-      if (event.type === "session.updated") {
-        const id = (event as any).properties?.id
-        if (id) playedForSession.delete(id)
+      if (event.type === "message.updated") {
+        idle = false
+        return
       }
 
       if (event.type !== "session.idle") return
-      const id = (event as any).properties?.id ?? "default"
-      if (playedForSession.has(id)) return
-      playedForSession.add(id)
+      if (idle) return
+      idle = true
       await play(dir, "task_")
     },
   }
